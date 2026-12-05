@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ClipboardCheck, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import type { MouseEvent, ReactNode } from "react";
 import { Encabezado } from "@/components/xv/Ornamento";
 import {
-  CONFIRMADOR_URL,
   OG_PORTADA,
   SITIO_URL,
   TOTAL_INVITACIONES,
@@ -12,7 +11,7 @@ import {
 
 const TITULO = "Sheilyn Sofía · Mis XV años · Sistema de invitaciones";
 const DESC =
-  "Sistema de invitaciones de los XV años de Sheilyn Sofía: directorio de invitados y confirmador de asistencia.";
+  "Sistema de invitaciones de los XV años de Sheilyn Sofía: directorio de invitados.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -88,7 +87,7 @@ function Portada() {
       <section className="marco-tarjeta rounded-3xl px-5 py-10 sm:px-12">
         <Encabezado titulo="Sistema de invitaciones" />
 
-        <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-8">
+        <div className="mx-auto mt-14 grid max-w-md gap-12">
           <TarjetaLujo
             numero="I"
             icono={<Send className="h-6 w-6" />}
@@ -106,20 +105,6 @@ function Portada() {
               >
                 Abrir directorio
               </Link>
-            }
-          />
-          <TarjetaLujo
-            numero="II"
-            icono={<ClipboardCheck className="h-6 w-6" />}
-            titulo="Confirmador de asistencia"
-            texto="Descubre en tiempo real quién asistirá, cuántas personas los acompañarán y quién aún no ha respondido."
-            boton={
-              <a
-                href={CONFIRMADOR_URL}
-                className="bg-oro inline-flex min-h-12 items-center justify-center rounded-full px-8 text-lg font-semibold text-primary shadow-md transition hover:brightness-105"
-              >
-                Ver confirmaciones
-              </a>
             }
           />
         </div>
