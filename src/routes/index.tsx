@@ -1,17 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Send } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { ClipboardCheck } from "lucide-react";
 import type { MouseEvent, ReactNode } from "react";
 import { Encabezado } from "@/components/xv/Ornamento";
-import {
-  OG_PORTADA,
-  SITIO_URL,
-  TOTAL_INVITACIONES,
-  TOTAL_PERSONAS,
-} from "@/lib/invitados";
+import { CONFIRMADOR_URL, OG_PORTADA, SITIO_URL } from "@/lib/invitados";
 
 const TITULO = "Sheilyn Sofía · Mis XV años · Sistema de invitaciones";
-const DESC =
-  "Sistema de invitaciones de los XV años de Sheilyn Sofía: directorio de invitados.";
+const DESC = "Sistema de invitaciones de los XV años de Sheilyn Sofía: confirmador de asistencia.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -72,7 +66,9 @@ function TarjetaLujo({
         <div className="mx-auto mt-3 flex h-14 w-14 items-center justify-center rounded-full bg-blush text-primary">
           {icono}
         </div>
-        <h2 className="mt-4 font-serif text-2xl font-semibold text-primary sm:text-3xl">{titulo}</h2>
+        <h2 className="mt-4 font-serif text-2xl font-semibold text-primary sm:text-3xl">
+          {titulo}
+        </h2>
         <p className="mx-auto mt-3 max-w-sm text-lg leading-snug text-foreground">{texto}</p>
         {extra}
         <div className="mt-6">{boton}</div>
@@ -90,21 +86,16 @@ function Portada() {
         <div className="mx-auto mt-14 grid max-w-md gap-12">
           <TarjetaLujo
             numero="I"
-            icono={<Send className="h-6 w-6" />}
-            titulo="Directorio de invitados"
-            texto="Cada invitado recibe su invitación personalizada, con su nombre y su cupo, directo a su WhatsApp."
-            extra={
-              <p className="mt-4 text-xs font-semibold tracking-[0.25em] text-gold-deep">
-                {TOTAL_INVITACIONES} INVITACIONES · {TOTAL_PERSONAS} PERSONAS
-              </p>
-            }
+            icono={<ClipboardCheck className="h-6 w-6" />}
+            titulo="Confirmador de asistencia"
+            texto="Descubre en tiempo real quién asistirá, cuántas personas los acompañarán y quién aún no ha respondido."
             boton={
-              <Link
-                to="/directorio"
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-primary px-8 text-lg font-semibold text-primary-foreground shadow-md transition hover:brightness-110"
+              <a
+                href={CONFIRMADOR_URL}
+                className="bg-oro inline-flex min-h-12 items-center justify-center rounded-full px-8 text-lg font-semibold text-primary shadow-md transition hover:brightness-105"
               >
-                Abrir directorio
-              </Link>
+                Ver confirmaciones
+              </a>
             }
           />
         </div>
