@@ -213,9 +213,12 @@ body {
   border-radius: 9999px;
   border: 1px solid var(--gold);
   background: var(--blush);
-  padding: 0 0.75rem;
+  padding: 0.4rem 0.75rem;
   font-size: 1rem;
+  line-height: 1.2;
   font-weight: 600;
   color: var(--primary);
   text-align: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
