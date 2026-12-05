@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Invitaciones XV
+- Guest list is static in src/lib/invitados.ts (id = index+1); never reorder entries — ids key the "enviada" rows in Cloud.
+- Sent state: public.invitaciones_enviadas is the source of truth; localStorage only caches (src/lib/enviadas.ts). Mark before opening WhatsApp/copy/share.
